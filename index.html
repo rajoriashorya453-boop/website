@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tasty Bites Restaurant</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#fff6e5;
+}
+
+/* HEADER */
+header{
+background:#111;
+color:white;
+padding:15px 25px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+box-shadow:0 2px 10px rgba(0,0,0,0.4);
+}
+header h2{margin:0;color:#ffcc70;}
+nav button{
+background:none;
+border:none;
+color:white;
+margin:0 10px;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+}
+nav button:hover{color:#ff9800;}
+
+/* PAGE SYSTEM */
+section{
+display:none;
+padding:40px 25px;
+}
+section.active{
+display:block;
+}
+
+/* PREMIUM HOME */
+#home{
+background:
+linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1600&q=80')
+no-repeat center center/cover;
+min-height:100vh;
+color:white;
+text-align:center;
+}
+#home.active{
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+}
+#home h1{
+font-size:50px;
+letter-spacing:2px;
+}
+#home p{
+font-size:20px;
+margin-bottom:25px;
+}
+
+/* BUTTON */
+.btn{
+background:linear-gradient(45deg,#ff9800,#ffcc70);
+color:black;
+border:none;
+padding:14px 28px;
+border-radius:30px;
+cursor:pointer;
+font-size:16px;
+margin:5px;
+transition:0.3s;
+font-weight:bold;
+}
+.btn:hover{transform:scale(1.08);}
+
+/* MENU */
+.menu-title{text-align:center;font-size:30px;margin-bottom:25px;}
+.menu-category{font-size:22px;margin-top:30px;font-weight:bold;}
+.menu-item{
+display:flex;
+justify-content:space-between;
+align-items:center;
+border-bottom:1px dotted #aaa;
+padding:10px 0;
+font-size:17px;
+}
+.menu-item button{
+background:#ff9800;
+color:white;
+border:none;
+border-radius:5px;
+padding:6px 12px;
+cursor:pointer;
+}
+
+/* CART */
+.cart-box{max-width:500px;margin:auto;}
+.cart-item{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:10px;
+border-bottom:1px solid #ccc;
+}
+.cart-total{
+display:flex;
+justify-content:space-between;
+font-weight:bold;
+padding:10px;
+}
+.checkout-btn{
+width:100%;
+padding:12px;
+margin-top:15px;
+background:#ff9800;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+
+/* PAYMENT */
+.payment-box{max-width:420px;margin:auto;text-align:center;}
+.payment-box button{
+width:100%;
+margin:10px 0;
+padding:12px;
+border:none;
+background:#ff9800;
+color:white;
+border-radius:8px;
+cursor:pointer;
+}
+
+/* CONTACT */
+.form-box{max-width:420px;margin:auto;}
+input, textarea{
+width:100%;
+padding:8px;
+margin:6px 0;
+border-radius:6px;
+border:1px solid #ccc;
+}
+.error{color:red;font-size:14px;}
+
+footer{
+text-align:center;
+background:#111;
+color:white;
+padding:12px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h2>Tasty Bites</h2>
+<nav>
+<button onclick="openPage('home')">Home</button>
+<button onclick="openPage('menu')">Menu</button>
+<button onclick="openPage('cart')">Cart</button>
+<button onclick="openPage('payment')">Payment</button>
+<button onclick="openPage('contact')">Contact</button>
+</nav>
+</header>
+
+<!-- HOME -->
+<section id="home" class="active">
+<h1>Welcome to Tasty Bites</h1>
+<p>Luxury Dining • Premium Taste • Fast Delivery</p>
+<button class="btn" onclick="openPage('menu')">Explore Menu</button>
+<button class="btn" onclick="openPage('contact')">Contact Us</button>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+<h2 class="menu-title">🍴 Delicious Menu</h2>
+
+<div class="menu-category">🍕 Pizza</div>
+<div class="menu-item"><span>Margherita - ₹199</span><button onclick="addToCart('Margherita',199)">Add</button></div>
+<div class="menu-item"><span>Farmhouse - ₹249</span><button onclick="addToCart('Farmhouse',249)">Add</button></div>
+<div class="menu-item"><span>Paneer Tikka Pizza - ₹269</span><button onclick="addToCart('Paneer Tikka Pizza',269)">Add</button></div>
+<div class="menu-item"><span>Cheese Burst Pizza - ₹309</span><button onclick="addToCart('Cheese Burst Pizza',309)">Add</button></div>
+<div class="menu-item"><span>Mexican Green Wave - ₹289</span><button onclick="addToCart('Mexican Green Wave',289)">Add</button></div>
+
+<div class="menu-category">🍔 Burgers</div>
+<div class="menu-item"><span>Veg Burger - ₹99</span><button onclick="addToCart('Veg Burger',99)">Add</button></div>
+<div class="menu-item"><span>Cheese Burger - ₹129</span><button onclick="addToCart('Cheese Burger',129)">Add</button></div>
+<div class="menu-item"><span>Double Patty Burger - ₹179</span><button onclick="addToCart('Double Patty Burger',179)">Add</button></div>
+<div class="menu-item"><span>Spicy Mexican Burger - ₹149</span><button onclick="addToCart('Spicy Mexican Burger',149)">Add</button></div>
+
+<div class="menu-category">🍝 Pasta</div>
+<div class="menu-item"><span>White Sauce Pasta - ₹189</span><button onclick="addToCart('White Sauce Pasta',189)">Add</button></div>
+<div class="menu-item"><span>Red Sauce Pasta - ₹179</span><button onclick="addToCart('Red Sauce Pasta',179)">Add</button></div>
+<div class="menu-item"><span>Mix Veg Pasta - ₹199</span><button onclick="addToCart('Mix Veg Pasta',199)">Add</button></div>
+
+<div class="menu-category">🥤 Drinks</div>
+<div class="menu-item"><span>Coca Cola - ₹49</span><button onclick="addToCart('Coca Cola',49)">Add</button></div>
+<div class="menu-item"><span>Cold Coffee - ₹89</span><button onclick="addToCart('Cold Coffee',89)">Add</button></div>
+<div class="menu-item"><span>Mango Shake - ₹99</span><button onclick="addToCart('Mango Shake',99)">Add</button></div>
+<div class="menu-item"><span>Chocolate Shake - ₹109</span><button onclick="addToCart('Chocolate Shake',109)">Add</button></div>
+
+<div class="menu-category">🍰 Desserts</div>
+<div class="menu-item"><span>Chocolate Cake - ₹129</span><button onclick="addToCart('Chocolate Cake',129)">Add</button></div>
+<div class="menu-item"><span>Brownie - ₹99</span><button onclick="addToCart('Brownie',99)">Add</button></div>
+<div class="menu-item"><span>Ice Cream - ₹79</span><button onclick="addToCart('Ice Cream',79)">Add</button></div>
+<div class="menu-item"><span>Gulab Jamun - ₹69</span><button onclick="addToCart('Gulab Jamun',69)">Add</button></div>
+
+</section>
+
+<!-- CART -->
+<section id="cart">
+<h2 style="text-align:center;">🛒 Your Cart</h2>
+<div class="cart-box" id="cartBox">
+<p style="text-align:center;color:#888;">No items in cart.</p>
+</div>
+<button class="checkout-btn" onclick="openPage('payment')">Proceed to Payment</button>
+</section>
+
+<!-- PAYMENT -->
+<section id="payment">
+<h2 style="text-align:center;">💳 Payment Method</h2>
+<div class="payment-box">
+<button onclick="showPayment('card')">Credit / Debit Card</button>
+<button onclick="showPayment('upi')">UPI / Google Pay</button>
+<button onclick="showPayment('cod')">Cash on Delivery</button>
+<div id="paymentDetails" style="margin-top:20px;"></div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<h2 style="text-align:center;">📞 Contact Us</h2>
+<div class="form-box">
+<input type="text" id="name" placeholder="Your Name (max 20 letters)">
+<div class="error" id="nameError"></div>
+<input type="email" id="email" placeholder="Your Email">
+<div class="error" id="emailError"></div>
+<textarea id="message" rows="4" placeholder="Message (5-100 characters)"></textarea>
+<div class="error" id="msgError"></div>
+<button class="btn" onclick="validateForm()">Send</button>
+</div>
+</section>
+
+<footer>
+<p>© 2026 Tasty Bites Restaurant</p>
+</footer>
+
+<script>
+let cart=[];
+
+function openPage(page){
+let sections=document.querySelectorAll("section");
+sections.forEach(sec=>sec.classList.remove("active"));
+document.getElementById(page).classList.add("active");
+if(page==='cart') renderCart();
+}
+
+function addToCart(name,price){
+let item=cart.find(i=>i.name===name);
+if(item){item.qty+=1;}
+else{cart.push({name,price,qty:1});}
+alert(name+" added to cart!");
+}
+
+function renderCart(){
+let box=document.getElementById("cartBox");
+if(cart.length===0){
+box.innerHTML='<p style="text-align:center;color:#888;">No items in cart.</p>';
+return;
+}
+let total=0;
+let html='';
+cart.forEach((item,index)=>{
+total+=item.price*item.qty;
+html+=`<div class="cart-item">
+<span>${item.name} x${item.qty}</span>
+<span>₹${item.price*item.qty}</span>
+<button style="background:red;color:white;border:none;border-radius:4px;padding:3px 6px;cursor:pointer;" onclick="removeFromCart(${index})">Remove</button>
+</div>`;
+});
+html+=`<div class="cart-total"><span>Total</span><span>₹${total}</span></div>`;
+box.innerHTML=html;
+}
+
+function removeFromCart(index){
+cart.splice(index,1);
+renderCart();
+}
+
+function validateForm(){
+let name=document.getElementById("name").value.trim();
+let email=document.getElementById("email").value.trim();
+let message=document.getElementById("message").value.trim();
+
+let namePattern=/^[A-Za-z ]{1,20}$/;
+let emailPattern=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+document.getElementById("nameError").innerHTML="";
+document.getElementById("emailError").innerHTML="";
+document.getElementById("msgError").innerHTML="";
+
+let valid=true;
+
+if(!namePattern.test(name)){
+document.getElementById("nameError").innerHTML="Only letters allowed (max 20)";
+valid=false;
+}
+if(!emailPattern.test(email)){
+document.getElementById("emailError").innerHTML="Enter valid email";
+valid=false;
+}
+if(message.length<5 || message.length>100){
+document.getElementById("msgError").innerHTML="Message must be 5-100 characters";
+valid=false;
+}
+
+if(valid){
+alert("Message Sent Successfully ✅");
+document.getElementById("name").value="";
+document.getElementById("email").value="";
+document.getElementById("message").value="";
+}
+}
+
+function showPayment(type){
+let box = document.getElementById("paymentDetails");
+
+if(type === "card"){
+box.innerHTML = `
+<h3>Enter Card Details</h3>
+<input type="text" placeholder="Card Number"><br>
+<input type="text" placeholder="Expiry Date"><br>
+<input type="text" placeholder="CVV"><br>
+<button class="checkout-btn" onclick="alert('Payment Successful ✅')">Pay Now</button>
+`;
+}
+else if(type === "upi"){
+box.innerHTML = `
+<h3>Enter UPI ID</h3>
+<input type="text" placeholder="example@upi"><br>
+<button class="checkout-btn" onclick="alert('Payment Successful ✅')">Pay Now</button>
+`;
+}
+else{
+box.innerHTML = `
+<h3>Cash on Delivery Selected</h3>
+<button class="checkout-btn" onclick="alert('Order Placed Successfully ✅')">Confirm Order</button>
+`;
+}
+}
+</script>
+
+</body>
+</html>
